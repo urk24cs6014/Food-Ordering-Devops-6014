@@ -25,14 +25,9 @@ This project focuses on understanding and comparing Monolithic and Microservices
 ## Architecture Diagrams
 
 ### 1. Monolithic Architecture
-
 ![Monolithic Architecture](diagrams/monolithic-architecture.png)
 
-### 2. Microservices Architecture
-
 ![Microservices Architecture](diagrams/microservices-architecture.png)
-
-### 3. DevOps Workflow
 
 ![DevOps Workflow](diagrams/devops-workflow.png)
 
