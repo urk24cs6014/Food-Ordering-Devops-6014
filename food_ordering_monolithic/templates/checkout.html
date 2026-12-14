@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<div class="two-column">
+<section class="panel">
+<h2>Customer Details</h2>
+<form method="post">
+<label>Your name</label><input name="name" required placeholder="Enter your name">
+<label>Delivery address</label><textarea name="address" required rows="4" placeholder="Enter your full address"></textarea>
+<label>Payment method</label>
+<select name="payment_method">
+<option>Demo UPI</option><option>Cash on Delivery</option>
+</select>
+<p class="muted">Demo UPI is simulated. No real payment is processed.</p>
+<button class="button" type="submit">Place Order</button>
+</form>
+</section>
+<section class="panel">
+<h2>Order Summary</h2>
+{% for item in items %}
+<p>{{ item.name }} × {{ item.quantity }} <strong class="right">₹{{ item.subtotal }}</strong></p>
+{% endfor %}
+<hr><h2>Total: ₹{{ "%.2f"|format(total) }}</h2>
+</section>
+</div>
+{% endblock %}

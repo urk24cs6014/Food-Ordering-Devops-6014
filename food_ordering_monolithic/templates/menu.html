@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ restaurant.name }} Menu{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('home') }}">← Restaurants</a>
+<h1>{{ restaurant.name }}</h1>
+<p class="muted">{{ restaurant.cuisine }} menu</p>
+<div class="cards">
+{% for item in items %}
+    <article class="card">
+        <div class="food-icon">🍲</div>
+        <h3>{{ item.name }}</h3>
+        <p class="price">₹{{ "%.2f"|format(item.price) }}</p>
+        <form method="post" action="{{ url_for('add_to_cart', item_id=item.id) }}">
+            <button class="button" type="submit">Add to Cart</button>
+        </form>
+    </article>
+{% endfor %}
+</div>
+{% endblock %}
