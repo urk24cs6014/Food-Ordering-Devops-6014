@@ -1,1 +1,6 @@
 food_ordering_monolithic/food_ordering.db
+food_ordering_microservices/*/*.db
+__pycache__/
+*.pyc
+venv/
+.venv/
